@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Visual Perceptual Playroom - เกมฝึกทักษะการรับรู้ทางสายตา</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', 'Chakra Petch', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+        .game-title {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-indigo-50 to-pink-50 min-h-screen text-slate-800 flex flex-col pb-12">
+
+    <!-- Header / Navigation Bar -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-30 px-4 py-3 flex items-center justify-between border-b border-indigo-100">
+        <div class="flex items-center space-x-2 cursor-pointer" onclick="goHome()">
+            <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-100">
+                <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg text-indigo-900 game-title leading-tight">ห้องเล่นฝึกสมอง</h1>
+                <p class="text-xs text-indigo-500 font-medium">Visual Perceptual Playroom</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <button onclick="openGuideModal()" class="flex items-center space-x-1 bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-xl text-sm font-semibold transition-all shadow-sm">
+                <i data-lucide="help-circle" class="w-4 h-4"></i>
+                <span>คู่มือผู้ปกครอง</span>
+            </button>
+            <button id="homeBtn" onclick="goHome()" class="hidden flex items-center justify-center bg-slate-100 hover:bg-slate-200 text-slate-600 p-2 rounded-xl transition-all">
+                <i data-lucide="home" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-md mx-auto w-full px-4 pt-6 flex flex-col justify-start">
+
+        <!-- 1. HOME SCREEN / GAME MENU -->
+        <div id="homeScreen" class="space-y-6">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-tr from-indigo-600 to-violet-500 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10">
+                    <i data-lucide="smile" class="w-48 h-48"></i>
+                </div>
+                <span class="bg-white/20 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">สําหรับเด็กอายุ 3-7 ปี</span>
+                <h2 class="text-2xl font-bold mt-2 game-title">เล่นสนุกคู่การเรียนรู้</h2>
+                <p class="text-indigo-100 text-sm mt-1">ชวนคุณพ่อคุณแม่มาจับมือลูก ๆ เล่นเกมพัฒนาสมองซีกขวาและการรับรู้ทางสายตาไปด้วยกัน!</p>
+                <div class="mt-4 flex items-center space-x-2 text-xs bg-black/10 p-2.5 rounded-lg">
+                    <i data-lucide="smartphone" class="w-4 h-4 text-amber-300"></i>
+                    <span>ออกแบบมาสำหรับเปิดเล่นบนโทรศัพท์มือถือที่บ้าน</span>
+                </div>
+            </div>
+
+            <h3 class="text-base font-bold text-slate-700 flex items-center space-x-2">
+                <i data-lucide="gamepad-2" class="text-indigo-600 w-5 h-5"></i>
+                <span>เลือกกิจกรรมที่ต้องการฝึก</span>
+            </h3>
+
+            <!-- Game Cards Grid -->
+            <div class="grid grid-cols-1 gap-4">
+                
+                <!-- Game 1 Card -->
+                <div onclick="startGame(1)" class="bg-white p-4 rounded-2xl shadow-md border border-slate-100 hover:border-indigo-200 transition-all cursor-pointer flex items-center space-x-4 active:scale-95 duration-100">
+                    <div class="bg-emerald-100 text-emerald-600 p-4 rounded-xl">
+                        <i data-lucide="search" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-xs font-bold text-emerald-600 uppercase bg-emerald-50 px-2.5 py-0.5 rounded-full">กิจกรรมที่ 1</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-1">มองหาให้เจอ</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">ฝึกหาวัตถุท่ามกลางสิ่งของที่เยอะและรก (Figure Ground)</p>
+                    </div>
+                    <div class="text-slate-300">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <!-- Game 2 Card -->
+                <div onclick="startGame(2)" class="bg-white p-4 rounded-2xl shadow-md border border-slate-100 hover:border-indigo-200 transition-all cursor-pointer flex items-center space-x-4 active:scale-95 duration-100">
+                    <div class="bg-rose-100 text-rose-600 p-4 rounded-xl">
+                        <i data-lucide="puzzle" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-xs font-bold text-rose-600 uppercase bg-rose-50 px-2.5 py-0.5 rounded-full">กิจกรรมที่ 2</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-1">ต่อภาพแสนสนุก</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">ฝึกต่อจิ๊กซอว์ 4 ชิ้น / 9 ชิ้น (Visual Closure)</p>
+                    </div>
+                    <div class="text-slate-300">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <!-- Game 3 Card -->
+                <div onclick="startGame(3)" class="bg-white p-4 rounded-2xl shadow-md border border-slate-100 hover:border-indigo-200 transition-all cursor-pointer flex items-center space-x-4 active:scale-95 duration-100">
+                    <div class="bg-amber-100 text-amber-600 p-4 rounded-xl">
+                        <i data-lucide="grid" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-xs font-bold text-amber-600 uppercase bg-amber-50 px-2.5 py-0.5 rounded-full">กิจกรรมที่ 3</span>
+                        <h4 class="font-bold text-slate-800 text-base mt-1">หาคู่เหมือน</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">ฝึกสังเกตและจับคู่แบบหงาย/คว่ำการ์ด (Visual Discrimination)</p>
+                    </div>
+                    <div class="text-slate-300">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Parent Tips Footer -->
+            <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-4 flex items-start space-x-3">
+                <i data-lucide="sparkles" class="w-6 h-6 text-indigo-500 flex-shrink-0 mt-0.5"></i>
+                <div class="text-xs text-indigo-900 leading-relaxed">
+                    <strong class="font-bold text-indigo-950 block mb-1">💡 คำแนะนำเสริมสําหรับบ้าน:</strong>
+                    ในขณะที่เด็ก ๆ เล่น แนะนำให้ผู้ปกครองชวนคุย เช่น "นี่คือตัวอะไรนะ?" "อยู่ใกล้ ๆ กับชิ้นสีแดงหรือเปล่า?" และชื่นชมความตั้งใจทุกครั้งเพื่อสร้างกำลังใจและเพิ่มทักษะภาษาไปในตัวครับ!
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. GAME PLAY CONTAINER -->
+        <div id="gamePlayScreen" class="hidden flex-grow flex-col">
+            <!-- Game Heading / Goal Info -->
+            <div class="bg-white/60 rounded-2xl p-3 border border-indigo-50 flex items-center justify-between mb-4 shadow-sm">
+                <div class="flex items-center space-x-2">
+                    <button onclick="goHome()" class="p-1 rounded-lg text-slate-500 hover:bg-slate-100">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <h3 id="activeGameTitle" class="font-bold text-slate-800 text-sm">ชื่อเกม</h3>
+                        <p id="activeGameSkill" class="text-[10px] text-indigo-600 font-semibold uppercase">ทักษะที่ใช้</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-1.5">
+                    <!-- Progress Tracker -->
+                    <span id="scoreBadge" class="bg-indigo-100 text-indigo-800 font-bold text-xs px-2.5 py-1 rounded-full flex items-center space-x-1">
+                        <i data-lucide="award" class="w-3.5 h-3.5 mr-0.5"></i>
+                        <span id="scoreText">0/8</span>
+                    </span>
+                    <!-- Reset Button -->
+                    <button onclick="restartActiveGame()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600" title="เริ่มใหม่">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Parent Co-Play Bar (คำแนะนำเรียลไทม์ระหว่างเล่น) -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 mb-4 flex items-start space-x-2 text-xs text-amber-900 shadow-sm">
+                <i data-lucide="heart" class="w-4 h-4 text-rose-500 flex-shrink-0 mt-0.5"></i>
+                <div id="realtimeGuide">คำแนะนำผู้ปกครองจะปรากฏขึ้นระหว่างเล่นเกมที่นี่...</div>
+            </div>
+
+            <!-- SCREEN FOR GAME 1: มองหาให้เจอ (Figure Ground) -->
+            <div id="game1Area" class="hidden flex-grow flex-col">
+                <div class="bg-slate-800 rounded-2xl p-2 text-center text-white text-xs mb-3 font-semibold flex items-center justify-center space-x-2">
+                    <span>หาตัวนี้ให้เจอนะ:</span>
+                    <span id="targetToFind" class="text-xl bg-white/25 rounded-lg px-2 py-0.5">🐶 สุนัข</span>
+                </div>
+                <!-- Play Board Area -->
+                <div id="g1Board" class="relative bg-white rounded-3xl border-4 border-emerald-400 aspect-square w-full shadow-inner overflow-hidden cursor-pointer select-none">
+                    <!-- Items will be absolute-positioned dynamically here -->
+                </div>
+                <p class="text-center text-[11px] text-slate-500 mt-2">คำชี้แจง: ให้เด็ก ๆ มองหาวัตถุที่มีชื่อตรงกับด้านบน เมื่อหาเจอแล้วลองให้เด็กชี้และใช้นิ้วแตะที่ตัวมันได้เลยครับ!</p>
+            </div>
+
+            <!-- SCREEN FOR GAME 2: ต่อภาพแสนสนุก (Visual Closure) -->
+            <div id="game2Area" class="hidden flex-grow flex-col space-y-4">
+                <!-- Level Select: 4 or 9 pieces -->
+                <div class="flex justify-center space-x-2">
+                    <button id="btnPz4" onclick="initPuzzle(4)" class="px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-100">แบบง่าย (4 ชิ้น)</button>
+                    <button id="btnPz9" onclick="initPuzzle(9)" class="px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200 text-slate-600">แบบท้าทาย (9 ชิ้น)</button>
+                </div>
+
+                <!-- Theme Select -->
+                <div class="flex justify-center space-x-2 text-xs">
+                    <button onclick="changePuzzleTheme('cat')" class="px-2 py-1 rounded bg-slate-100 hover:bg-indigo-50 border border-slate-200">🐱 แมวน้อย</button>
+                    <button onclick="changePuzzleTheme('lion')" class="px-2 py-1 rounded bg-slate-100 hover:bg-indigo-50 border border-slate-200">🦁 สิงโตเจ้าป่า</button>
+                    <button onclick="changePuzzleTheme('elephant')" class="px-2 py-1 rounded bg-slate-100 hover:bg-indigo-50 border border-slate-200">🐘 พี่ช้าง</button>
+                </div>
+
+                <!-- Jigsaw Board container -->
+                <div class="flex flex-col items-center">
+                    <!-- Target Outline Board (Drop Zone) -->
+                    <div id="pzTargetBoard" class="relative bg-slate-100 rounded-2xl border-4 border-rose-400 w-64 h-64 shadow-inner overflow-hidden flex flex-wrap">
+                        <!-- Grid cells with correct index will form here -->
+                    </div>
+                    
+                    <!-- Pieces Area -->
+                    <div class="w-full mt-4">
+                        <p class="text-center text-xs text-slate-500 mb-2 font-semibold">ลากชิ้นส่วนด้านล่างนี้ มาวางให้ถูกช่องบนกรอบสีแดง:</p>
+                        <div id="pzPiecesPool" class="bg-white/80 border border-dashed border-slate-300 rounded-2xl p-3 min-h-[90px] flex flex-wrap justify-center gap-3 items-center">
+                            <!-- Draggable elements dynamically created -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN FOR GAME 3: หาคู่เหมือน (Visual Discrimination) -->
+            <div id="game3Area" class="hidden flex-grow flex-col space-y-3">
+                <!-- Toggle Mode -->
+                <div class="flex justify-center space-x-2">
+                    <button id="btnG3Open" onclick="setG3Mode('reveal')" class="px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-md">แบบหงายการ์ดทั้งหมด (ฝึกสังเกต)</button>
+                    <button id="btnG3Memory" onclick="setG3Mode('memory')" class="px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200 text-slate-600">แบบคว่ำการ์ด (ฝึกจำตำแหน่ง)</button>
+                </div>
+
+                <!-- Card Grid Board -->
+                <div id="g3Grid" class="grid grid-cols-4 gap-2 bg-amber-50/50 p-3 rounded-2xl border-2 border-amber-300 aspect-square w-full shadow-inner justify-items-center items-center">
+                    <!-- Card elements will be rendered here dynamically -->
+                </div>
+                <p class="text-center text-[11px] text-slate-500">คำชี้แจง: ค้นหาและแตะการ์ดที่มีรูปเหมือนกันเพื่อจับคู่ให้ครบคู่ครับ!</p>
+            </div>
+
+            <!-- Game Bottom Navigation / Control -->
+            <div class="mt-auto pt-6 flex flex-col space-y-3">
+                <!-- Cheer buttons for Parent -->
+                <div class="bg-white/80 p-3 rounded-2xl border border-indigo-50 shadow-sm flex items-center justify-between">
+                    <span class="text-xs font-semibold text-slate-600 flex items-center space-x-1">
+                        <i data-lucide="volume-2" class="w-4 h-4 text-indigo-500"></i>
+                        <span>ปุ่มกระตุ้นและชมเชยลูก:</span>
+                    </span>
+                    <div class="flex space-x-2">
+                        <button onclick="playCheerSound('great')" class="bg-pink-100 hover:bg-pink-200 text-pink-700 font-bold text-xs px-2.5 py-1.5 rounded-lg transition-all active:scale-95 flex items-center space-x-1">
+                            <span>🎉 เก่งมาก!</span>
+                        </button>
+                        <button onclick="playCheerSound('try')" class="bg-amber-100 hover:bg-amber-200 text-amber-700 font-bold text-xs px-2.5 py-1.5 rounded-lg transition-all active:scale-95 flex items-center space-x-1">
+                            <span>💪 ลองดูอีกทีนะ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="goHome()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg shadow-indigo-100 transition-all flex items-center justify-center space-x-2">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>กลับไปเมนูหลัก</span>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 3. MODALS -->
+    <!-- Parent Guide Modal -->
+    <div id="guideModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeGuideModal()" class="absolute right-4 top-4 text-slate-400 hover:text-slate-600">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="flex items-center space-x-2 mb-4 text-amber-600">
+                <i data-lucide="book-open" class="w-6 h-6"></i>
+                <h3 class="text-lg font-bold game-title">คู่มือสำหรับการฝึกฝนที่บ้าน</h3>
+            </div>
+
+            <div class="space-y-4 text-xs text-slate-600 leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-indigo-900 text-sm mb-1">👀 กิจกรรมที่ 1: มองหาให้เจอ</h4>
+                    <p><strong>เป้าหมาย:</strong> ฝึกแยกแยะวัตถุออกจากฉากหลังที่รก (Figure-Ground)</p>
+                    <p class="mt-1"><strong>วิธีฝึก:</strong> ผู้ปกครองให้เวลาเด็กมองหาก่อน ไม่ต้องรีบ ให้เด็กพูดชื่อภาพหรือทำท่าเลียนแบบภาพนั้นเมื่อเจอแล้ว เพื่อฝึกการสื่อสาร</p>
+                </div>
+                <div class="border-t border-slate-100 pt-3">
+                    <h4 class="font-bold text-indigo-900 text-sm mb-1">🧩 กิจกรรมที่ 2: ต่อภาพแสนสนุก</h4>
+                    <p><strong>เป้าหมาย:</strong> พัฒนาการมองเห็นรูปทรงและความสัมพันธ์พื้นที่ (Visual Closure)</p>
+                    <p class="mt-1"><strong>วิธีฝึก:</strong> แนะนำให้เด็กสังเกตขอบ สังเกตสีของชิ้นจิ๊กซอว์ ค่อยๆ ลากไปวางในแนวตั้งหรือแนวนอนให้ตรงบล็อก</p>
+                </div>
+                <div class="border-t border-slate-100 pt-3">
+                    <h4 class="font-bold text-indigo-900 text-sm mb-1">🎯 กิจกรรมที่ 3: หาคู่เหมือน</h4>
+                    <p><strong>เป้าหมาย:</strong> ความสามารถในการแยกแยะความแตกต่างรายละเอียดเล็กน้อย (Visual Discrimination)</p>
+                    <p class="mt-1"><strong>วิธีฝึก:</strong> มีประโยชน์มากสำหรับการเรียนภาษาเพื่อไม่ให้น้องสับสนตัวอักษรคล้ายกัน หากน้องพึ่งเริ่มเล่นให้ใช้ "แบบหงายการ์ด" ก่อน เมื่อเริ่มชำนาญจึงใช้ "แบบคว่ำการ์ดเพื่อฝึกความจำ"</p>
+                </div>
+            </div>
+
+            <button onclick="closeGuideModal()" class="mt-6 w-full py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-100">
+                เข้าใจแล้ว เข้าสู่ห้องเล่นเกม
+            </button>
+        </div>
+    </div>
+
+    <!-- Success Modal (Pop-up เมื่อผ่านด่าน) -->
+    <div id="successModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative animate-in zoom-in duration-300">
+            <div class="mx-auto w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+                <i data-lucide="sparkles" class="w-10 h-10"></i>
+            </div>
+            
+            <h3 class="text-xl font-bold text-slate-800 game-title">🎉 ยอดเยี่ยมที่สุดเลย! 🎉</h3>
+            <p id="successMessage" class="text-slate-600 text-sm mt-2">น้องทำได้สำเร็จเรียบร้อยแล้วนะครับ คุณพ่อคุณแม่ปรบมือให้กำลังใจน้องด้วยนะครับ!</p>
+            
+            <!-- Encouraging sticker mock -->
+            <div class="my-4 inline-flex items-center space-x-1 bg-amber-50 border border-amber-200 text-amber-800 text-xs px-3 py-1.5 rounded-full font-bold">
+                <span class="text-base">🌟</span>
+                <span>แสตมป์ดาวคนเก่ง +1 ดวง!</span>
+            </div>
+
+            <div class="flex space-x-2 mt-4">
+                <button onclick="restartActiveGame(); closeSuccessModal();" class="flex-1 py-2.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 rounded-xl text-xs font-bold transition-all">
+                    เล่นอีกครั้ง
+                </button>
+                <button onclick="goHome(); closeSuccessModal();" class="flex-1 py-2.5 bg-indigo-600 text-white hover:bg-indigo-700 rounded-xl text-xs font-bold transition-all shadow-md">
+                    ไปเล่นเกมอื่น
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Logic Scripts -->
+    <script>
+        // Game State
+        let currentGame = 0;
+        let score = 0;
+        let maxScore = 0;
+
+        // Custom Web Audio API synthesizer for clean sound effects
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSynthSound(type) {
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    // Ding ding ding!
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.45);
+                } else if (type === 'match') {
+                    // Quick high match tone
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                    osc.frequency.setValueAtTime(880.00, audioCtx.currentTime + 0.08); // A5
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'correct') {
+                    // Quick correct sound
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime); // E5
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                } else if (type === 'click') {
+                    // Soft woodblock click
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(350, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'great_cheer') {
+                    // Synthesize a fanfare sound
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(261.63, audioCtx.currentTime); // C4
+                    osc.frequency.setValueAtTime(329.63, audioCtx.currentTime + 0.1); // E4
+                    osc.frequency.setValueAtTime(392.00, audioCtx.currentTime + 0.2); // G4
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime + 0.3); // C5
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.6);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.7);
+                } else if (type === 'try_cheer') {
+                    // Short uplifting warm chime
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime); // A4
+                    osc.frequency.setValueAtTime(554, audioCtx.currentTime + 0.1); // C#5
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.45);
+                }
+            } catch (e) {
+                console.log("AudioContext is not unlocked or allowed by browser policies yet.");
+            }
+        }
+
+        // Initialize lucide icons
+        window.onload = () => {
+            lucide.createIcons();
+        };
+
+        // Navigation Controllers
+        function goHome() {
+            playSynthSound('click');
+            document.getElementById('homeScreen').classList.remove('hidden');
+            document.getElementById('gamePlayScreen').classList.add('hidden');
+            document.getElementById('homeBtn').classList.add('hidden');
+            currentGame = 0;
+        }
+
+        function startGame(gameId) {
+            playSynthSound('click');
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('gamePlayScreen').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.remove('hidden');
+            
+            // Hide all sub game areas
+            document.getElementById('game1Area').classList.add('hidden');
+            document.getElementById('game2Area').classList.add('hidden');
+            document.getElementById('game3Area').classList.add('hidden');
+
+            currentGame = gameId;
+            restartActiveGame();
+        }
+
+        function restartActiveGame() {
+            playSynthSound('click');
+            if (currentGame === 1) {
+                initGame1();
+            } else if (currentGame === 2) {
+                initPuzzle(jigsawConfig.piecesCount); // use previous configuration or default to 4
+            } else if (currentGame === 3) {
+                initGame3();
+            }
+        }
+
+        function openGuideModal() {
+            playSynthSound('click');
+            document.getElementById('guideModal').classList.remove('hidden');
+        }
+
+        function closeGuideModal() {
+            playSynthSound('click');
+            document.getElementById('guideModal').classList.add('hidden');
+        }
+
+        function showSuccessModal(customText) {
+            playSynthSound('success');
+            if (customText) {
+                document.getElementById('successMessage').textContent = customText;
+            } else {
+                document.getElementById('successMessage').textContent = "เก่งมากครับ! ปรบมือเสียงดังๆ ให้ความเพียรพยายามของน้องด้วยนะครับ!";
+            }
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            playSynthSound('click');
+            document.getElementById('successModal').classList.add('hidden');
+        }
+
+        // Parents encouragement triggers
+        function playCheerSound(type) {
+            if (type === 'great') {
+                playSynthSound('great_cheer');
+            } else if (type === 'try') {
+                playSynthSound('try_cheer');
+            }
+        }
+
+
+        /* =======================================================
+           GAME 1: มองหาให้เจอ (Figure Ground)
+           ======================================================= */
+        const game1ItemsPool = [
+            { id: 'cat', emoji: '🐱', name: 'น้องแมว' },
+            { id: 'dog', emoji: '🐶', name: 'ตูบสุนัข' },
+            { id: 'lion', emoji: '🦁', name: 'สิงโต' },
+            { id: 'monkey', emoji: '🐵', name: 'ลิงจ๋อ' },
+            { id: 'cow', emoji: '🐮', name: 'แม่วัว' },
+            { id: 'pig', emoji: '🐷', name: 'หมูน้อย' },
+            { id: 'bear', emoji: '🐻', name: 'พี่หมี' },
+            { id: 'panda', emoji: '🐼', name: 'หมีแพนด้า' },
+            { id: 'bunny', emoji: '🐰', name: 'กระต่าย' },
+            { id: 'koala', emoji: '🐨', name: 'โคอาล่า' },
+            { id: 'elephant', emoji: '🐘', name: 'พี่ช้าง' },
+            { id: 'fox', emoji: '🦊', name: 'หมาจิ้งจอก' },
+            { id: 'apple', emoji: '🍎', name: 'แอปเปิ้ล' },
+            { id: 'banana', emoji: '🍌', name: 'กล้วยหอม' },
+            { id: 'car', emoji: '🚗', name: 'รถยนต์' },
+            { id: 'ball', emoji: '⚽', name: 'ฟุตบอล' },
+            { id: 'cake', emoji: '🍰', name: 'เค้กหวาน' },
+            { id: 'star', emoji: '⭐', name: 'ดาวดาว' },
+            { id: 'tree', emoji: '🌲', name: 'ต้นไม้' },
+            { id: 'flower', emoji: '🌸', name: 'ดอกไม้' }
+        ];
+
+        let g1ActiveTarget = null;
+        let g1FoundItemsCount = 0;
+        const g1TotalTargetsToFind = 6; // Kids must find 6 different targets sequentially
+
+        function initGame1() {
+            document.getElementById('game1Area').classList.remove('hidden');
+            document.getElementById('activeGameTitle').textContent = "กิจกรรมที่ 1: มองหาให้เจอ";
+            document.getElementById('activeGameSkill').textContent = "Figure Ground & Attention";
+            
+            g1FoundItemsCount = 0;
+            updateScoreBadge(g1FoundItemsCount, g1TotalTargetsToFind);
+            document.getElementById('realtimeGuide').innerHTML = `<strong>คำพูดกระตุ้น:</strong> "ลูกจ๋า ลองช่วยแม่มองหาวัตถุตามกรอบสีส้มข้างบนนี้หน่อยนะว่าซ่อนอยู่ตรงไหนในกรอบใหญ่?"`;
+
+            setupG1Board();
+        }
+
+        function setupG1Board() {
+            const board = document.getElementById('g1Board');
+            board.innerHTML = ''; // clear board
+
+            // Shuffle pool and select 15-20 random items to display as background clutter
+            const shuffled = [...game1ItemsPool].sort(() => 0.5 - Math.random());
+            const displayItemsCount = 14; // Balance size & complexity on mobile screens
+            const selectedItems = shuffled.slice(0, displayItemsCount);
+
+            // Choose 1 of the selected items to be the TARGET
+            const targetIndex = Math.floor(Math.random() * displayItemsCount);
+            g1ActiveTarget = selectedItems[targetIndex];
+
+            // Display target instructions
+            document.getElementById('targetToFind').innerHTML = `${g1ActiveTarget.emoji} ${g1ActiveTarget.name}`;
+
+            // We want to avoid overlaps entirely or make it nicely cluttered
+            // Let's use a soft grid-scatter algorithm to distribute items across the board
+            const gridCols = 4;
+            const gridRows = 4;
+            const gridWidth = board.clientWidth || 300;
+            const gridHeight = board.clientHeight || 300;
+            
+            const cellWidth = gridWidth / gridCols;
+            const cellHeight = gridHeight / gridRows;
+
+            // Generate slots
+            let slots = [];
+            for (let c = 0; c < gridCols; c++) {
+                for (let r = 0; r < gridRows; r++) {
+                    slots.push({ col: c, row: r });
+                }
+            }
+            // Shuffle slots
+            slots.sort(() => 0.5 - Math.random());
+
+            selectedItems.forEach((item, idx) => {
+                const slot = slots[idx];
+                const itemEl = document.createElement('div');
+                itemEl.className = "absolute flex items-center justify-center select-none cursor-pointer transition-all active:scale-125 duration-150";
+                
+                // Add varied styling: some slightly rotated, some slightly different scale to practice Visual Discrimination
+                const randomRotate = Math.floor(Math.random() * 60) - 30; // -30 to 30 deg
+                const randomScale = 0.85 + Math.random() * 0.35; // 0.85 to 1.2
+                
+                // Slightly offset within the grid cell to look natural
+                const offsetX = (Math.random() * 0.4 - 0.2) * cellWidth;
+                const offsetY = (Math.random() * 0.4 - 0.2) * cellHeight;
+
+                const leftPos = slot.col * cellWidth + (cellWidth / 2) + offsetX - 22; // 22 is half approximate emoji width
+                const topPos = slot.row * cellHeight + (cellHeight / 2) + offsetY - 22;
+
+                itemEl.style.left = `${leftPos}px`;
+                itemEl.style.top = `${topPos}px`;
+                itemEl.style.transform = `rotate(${randomRotate}deg) scale(${randomScale})`;
+                itemEl.style.fontSize = "2.2rem";
+                itemEl.innerHTML = item.emoji;
+
+                // Tap handler
+                itemEl.addEventListener('touchstart', (e) => handleG1ItemTap(item, itemEl, e));
+                itemEl.addEventListener('mousedown', (e) => handleG1ItemTap(item, itemEl, e));
+
+                board.appendChild(itemEl);
+            });
+        }
+
+        function handleG1ItemTap(item, element, event) {
+            event.preventDefault();
+            if (item.id === g1ActiveTarget.id) {
+                // Found!
+                playSynthSound('match');
+                
+                // Success feedback visual on the element
+                element.classList.add('bg-emerald-200', 'rounded-full', 'p-1', 'scale-150', 'z-20');
+                
+                g1FoundItemsCount++;
+                updateScoreBadge(g1FoundItemsCount, g1TotalTargetsToFind);
+
+                if (g1FoundItemsCount >= g1TotalTargetsToFind) {
+                    showSuccessModal("เก่งสมวัย! ค้นหาภาพซ่อนตัวได้หมดจนครบ 6 รูปแล้วครับคุณพ่อคุณแม่!");
+                } else {
+                    document.getElementById('realtimeGuide').innerHTML = `<strong>ผู้ปกครองพูด:</strong> "โห้! เจอแล้วนี่นา ${item.name} เก่งมากเลย! มาช่วยแม่หาภาพต่อไปกันเถอะนะ"`;
+                    // Wait a bit and load next target
+                    setTimeout(() => {
+                        setupG1Board();
+                    }, 800);
+                }
+            } else {
+                // Incorrect item tapped
+                element.classList.add('bg-rose-100', 'rounded-full', 'p-1', 'scale-75');
+                setTimeout(() => {
+                    element.classList.remove('bg-rose-100', 'rounded-full', 'p-1', 'scale-75');
+                }, 500);
+                document.getElementById('realtimeGuide').innerHTML = `<strong>ผู้ปกครองพูดกระตุ้น:</strong> "เอ๊ะ ตัวนั้นยังไม่ใช่รูปภาพที่เราหาอยู่นะจ๊ะ ลองมองดูใหม่อีกทีซิลูก"`;
+            }
+        }
+
+
+        /* =======================================================
+           GAME 2: ต่อภาพแสนสนุก (Visual Closure)
+           ======================================================= */
+        // CSS properties & configurations for SVG jigsaw graphics
+        // Generating pure CSS/SVG animal images inside code instead of using external URLs to prevent broken image errors.
+        const jigsawThemes = {
+            cat: {
+                name: '🐱 แมวน้อยกระดิ่งทอง',
+                svg: `<rect width="256" height="256" fill="#FDE047"/>
+                      <circle cx="128" cy="128" r="80" fill="#EAB308"/>
+                      <polygon points="68,80 100,120 50,110" fill="#CA8A04"/>
+                      <polygon points="188,80 156,120 206,110" fill="#CA8A04"/>
+                      <circle cx="100" cy="120" r="12" fill="#000"/>
+                      <circle cx="156" cy="120" r="12" fill="#000"/>
+                      <polygon points="128,140 120,150 136,150" fill="#EF4444"/>
+                      <path d="M 108 170 Q 128 190 148 170" stroke="black" stroke-width="6" fill="none" stroke-linecap="round"/>
+                      <circle cx="128" cy="195" r="16" fill="#EA580C"/>`
+            },
+            lion: {
+                name: '🦁 เจ้าสิงโตผงาด',
+                svg: `<rect width="256" height="256" fill="#FFEDD5"/>
+                      <circle cx="128" cy="128" r="95" fill="#EA580C"/>
+                      <circle cx="128" cy="128" r="70" fill="#F59E0B"/>
+                      <circle cx="100" cy="120" r="10" fill="#000"/>
+                      <circle cx="156" cy="120" r="10" fill="#000"/>
+                      <polygon points="128,138 116,148 140,148" fill="#78350F"/>
+                      <path d="M 112 165 C 120 175, 136 175, 144 165" stroke="#78350F" stroke-width="5" fill="none"/>
+                      <path d="M 50 128 Q 20 110 40 80" stroke="#EA580C" stroke-width="8" fill="none"/>
+                      <path d="M 206 128 Q 236 110 216 80" stroke="#EA580C" stroke-width="8" fill="none"/>`
+            },
+            elephant: {
+                name: '🐘 พี่ช้างหูโต',
+                svg: `<rect width="256" height="256" fill="#E0F2FE"/>
+                      <ellipse cx="128" cy="140" rx="75" ry="65" fill="#94A3B8"/>
+                      <circle cx="68" cy="110" r="35" fill="#64748B"/>
+                      <circle cx="188" cy="110" r="35" fill="#64748B"/>
+                      <circle cx="105" cy="125" r="10" fill="#fff"/>
+                      <circle cx="105" cy="125" r="5" fill="#000"/>
+                      <circle cx="151" cy="125" r="10" fill="#fff"/>
+                      <circle cx="151" cy="125" r="5" fill="#000"/>
+                      <!-- trunk -->
+                      <path d="M 128 150 Q 128 210 155 210" stroke="#64748B" stroke-width="22" fill="none" stroke-linecap="round"/>`
+            }
+        };
+
+        let jigsawConfig = {
+            theme: 'cat',
+            piecesCount: 4, // 4 (2x2) or 9 (3x3)
+            solvedStatus: [] // track state of each position
+        };
+
+        let activeDraggedPiece = null;
+
+        function changePuzzleTheme(themeKey) {
+            playSynthSound('click');
+            jigsawConfig.theme = themeKey;
+            initPuzzle(jigsawConfig.piecesCount);
+        }
+
+        function initPuzzle(count) {
+            playSynthSound('click');
+            jigsawConfig.piecesCount = count;
+            currentGame = 2;
+
+            document.getElementById('game2Area').classList.remove('hidden');
+            document.getElementById('activeGameTitle').textContent = "กิจกรรมที่ 2: ต่อภาพแสนสนุก";
+            document.getElementById('activeGameSkill').textContent = "Visual Closure & Spatial Relation";
+
+            // Update level tabs styling
+            if (count === 4) {
+                document.getElementById('btnPz4').className = "px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-md";
+                document.getElementById('btnPz9').className = "px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200 text-slate-600";
+                document.getElementById('realtimeGuide').innerHTML = `<strong>ทักษะที่ใช้:</strong> ค่อยๆ ลากชิ้นส่วนมาต่อกัน ชวนลูกพูดคุย เช่น "ชิ้นนี้ใช่หูแมวรึเปล่านะ?"`;
+            } else {
+                document.getElementById('btnPz4').className = "px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200 text-slate-600";
+                document.getElementById('btnPz9').className = "px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-md";
+                document.getElementById('realtimeGuide').innerHTML = `<strong>ผู้ปกครองช่วยไกด์:</strong> "ลองสังเกตลายเส้นและขอบด้านนอกของรูป เพื่อหาชิ้นส่วนที่ถูกต้องนะคะ"`;
+            }
+
+            jigsawConfig.solvedStatus = Array(count).fill(false);
+            updateScoreBadge(0, count);
+
+            renderJigsawBoard();
+        }
+
+        function renderJigsawBoard() {
+            const size = Math.sqrt(jigsawConfig.piecesCount); // 2 or 3
+            const dropBoard = document.getElementById('pzTargetBoard');
+            const piecesPool = document.getElementById('pzPiecesPool');
+
+            dropBoard.innerHTML = '';
+            piecesPool.innerHTML = '';
+
+            // Generate slots inside dropBoard
+            const slotSizePercent = 100 / size;
+            
+            // Collect SVG paths or design
+            const svgContent = jigsawThemes[jigsawConfig.theme].svg;
+
+            // Render Slots on target outline
+            for (let index = 0; index < jigsawConfig.piecesCount; index++) {
+                const row = Math.floor(index / size);
+                const col = index % size;
+
+                const slot = document.createElement('div');
+                slot.id = `pz-slot-${index}`;
+                slot.className = "relative border border-slate-300 flex items-center justify-center bg-slate-200/50";
+                slot.style.width = `${slotSizePercent}%`;
+                slot.style.height = `${slotSizePercent}%`;
+
+                // Add drop zone functionality for both mouse and touch
+                slot.addEventListener('dragover', (e) => e.preventDefault());
+                slot.addEventListener('drop', (e) => handleDropOnSlot(index));
+
+                dropBoard.appendChild(slot);
+            }
+
+            // Create Draggable Pieces to place in pool
+            let pieces = [];
+            for (let index = 0; index < jigsawConfig.piecesCount; index++) {
+                const row = Math.floor(index / size);
+                const col = index % size;
+
+                // Create a piece element using a subset window of the main SVG image
+                const piece = document.createElement('div');
+                piece.id = `piece-element-${index}`;
+                piece.className = "relative bg-white border border-slate-200 rounded-lg shadow cursor-grab active:cursor-grabbing overflow-hidden";
+                piece.style.width = `${220 / size}px`;
+                piece.style.height = `${220 / size}px`;
+                piece.draggable = true;
+
+                // Sub-SVG containing coordinates cropped to this specific piece index
+                const widthSegment = 256 / size;
+                const heightSegment = 256 / size;
+                const viewBoxX = col * widthSegment;
+                const viewBoxY = row * heightSegment;
+
+                // Build a tiny viewbox SVG wrapper so it renders exactly the cropped section!
+                piece.innerHTML = `
+                    <svg viewBox="${viewBoxX} ${viewBoxY} ${widthSegment} ${heightSegment}" class="w-full h-full pointer-events-none">
+                        ${svgContent}
+                    </svg>
+                `;
+
+                // Handle desktop Drag and Drop APIs
+                piece.addEventListener('dragstart', (e) => {
+                    activeDraggedPiece = { index: index, el: piece };
+                    playSynthSound('click');
+                });
+
+                // Add Touch support for mobile phones using custom touch handlers
+                setupMobileTouchEvents(piece, index, size);
+
+                pieces.push({ index: index, el: piece });
+            }
+
+            // Shuffle the pieces randomly before loading in pool
+            pieces.sort(() => 0.5 - Math.random());
+            pieces.forEach(p => piecesPool.appendChild(p.el));
+        }
+
+        // Implementation of dragging on Touch/Mobile Screens
+        function setupMobileTouchEvents(piece, index, gridSize) {
+            let initialX = 0;
+            let initialY = 0;
+            let currentX = 0;
+            let currentY = 0;
+
+            piece.addEventListener('touchstart', function(e) {
+                playSynthSound('click');
+                const touch = e.touches[0];
+                initialX = touch.clientX;
+                initialY = touch.clientY;
+                piece.style.zIndex = "100";
+                piece.style.position = "fixed";
+                
+                // Keep center aligned under finger
+                const rect = piece.getBoundingClientRect();
+                piece.style.width = `${rect.width}px`;
+                piece.style.height = `${rect.height}px`;
+                
+                moveAt(touch.clientX, touch.clientY);
+
+                function moveAt(pageX, pageY) {
+                    piece.style.left = pageX - rect.width / 2 + 'px';
+                    piece.style.top = pageY - rect.height / 2 + 'px';
+                }
+
+                function onTouchMove(moveEvent) {
+                    const moveTouch = moveEvent.touches[0];
+                    moveAt(moveTouch.clientX, moveTouch.clientY);
+                }
+
+                document.addEventListener('touchmove', onTouchMove, { passive: false });
+
+                piece.ontouchend = function(endEvent) {
+                    document.removeEventListener('touchmove', onTouchMove);
+                    piece.style.zIndex = "";
+                    piece.style.position = "";
+                    piece.style.left = "";
+                    piece.style.top = "";
+
+                    // Find element under touch coordinates
+                    const endTouch = endEvent.changedTouches[0];
+                    const dropTarget = document.elementFromPoint(endTouch.clientX, endTouch.clientY);
+                    
+                    // Check if it is the correct slot
+                    if (dropTarget) {
+                        const slotId = dropTarget.id || dropTarget.parentElement?.id;
+                        if (slotId && slotId.startsWith('pz-slot-')) {
+                            const slotIdx = parseInt(slotId.replace('pz-slot-', ''));
+                            if (slotIdx === index) {
+                                // Snap success
+                                handleDropOnSlot(slotIdx, piece);
+                                return;
+                            }
+                        }
+                    }
+                    
+                    // Return back to pool on failure
+                    document.getElementById('pzPiecesPool').appendChild(piece);
+                    playSynthSound('click');
+                };
+            }, { passive: true });
+        }
+
+        function handleDropOnSlot(slotIndex, draggedEl) {
+            let element = draggedEl;
+            let pieceIndex = slotIndex;
+
+            if (!element && activeDraggedPiece) {
+                element = activeDraggedPiece.el;
+                pieceIndex = activeDraggedPiece.index;
+            }
+
+            if (pieceIndex === slotIndex) {
+                playSynthSound('correct');
+                const slot = document.getElementById(`pz-slot-${slotIndex}`);
+                
+                // Remove borders and snap image directly inside
+                slot.innerHTML = '';
+                element.className = "w-full h-full border-0 pointer-events-none";
+                element.style.width = "100%";
+                element.style.height = "100%";
+                slot.appendChild(element);
+
+                // Update puzzle state
+                jigsawConfig.solvedStatus[slotIndex] = true;
+
+                // Count solved pieces
+                const totalSolved = jigsawConfig.solvedStatus.filter(Boolean).length;
+                updateScoreBadge(totalSolved, jigsawConfig.piecesCount);
+
+                if (totalSolved === jigsawConfig.piecesCount) {
+                    setTimeout(() => {
+                        showSuccessModal(`ว้าว! ต่อยอดได้สมบูรณ์แบบมากครับ รูปนี้ก็คือ "${jigsawThemes[jigsawConfig.theme].name}" นั่นเอง คุณพ่อคุณแม่ชมเชยน้องด่วนเลยนะครับ!`);
+                    }, 300);
+                }
+            } else {
+                playSynthSound('click');
+            }
+            activeDraggedPiece = null;
+        }
+
+
+        /* =======================================================
+           GAME 3: หาคู่เหมือน (Visual Discrimination & Memory)
+           ======================================================= */
+        const g3EmojisList = ['🐶', '🐱', '🦊', '🦁', '🐵', '🐨', '🐷', '🐸'];
+        let g3CardsState = [];
+        let g3SelectedCards = [];
+        let g3GameMode = 'reveal'; // 'reveal' (หงาย) or 'memory' (คว่ำท้าทายความจำ)
+        let g3MatchedCount = 0;
+        let g3TotalPairs = 6; // 12 cards total
+
+        function setG3Mode(mode) {
+            playSynthSound('click');
+            g3GameMode = mode;
+            initGame3();
+        }
+
+        function initGame3() {
+            currentGame = 3;
+            document.getElementById('game3Area').classList.remove('hidden');
+            document.getElementById('activeGameTitle').textContent = "กิจกรรมที่ 3: หาคู่เหมือน";
+            document.getElementById('activeGameSkill').textContent = "Visual Discrimination & Memory";
+
+            g3MatchedCount = 0;
+            g3SelectedCards = [];
+            updateScoreBadge(0, g3TotalPairs);
+
+            if (g3GameMode === 'reveal') {
+                document.getElementById('btnG3Open').className = "px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-md";
+                document.getElementById('btnG3Memory').className = "px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200 text-slate-600";
+                document.getElementById('realtimeGuide').innerHTML = `<strong>ผู้ปกครองพูด:</strong> "ลูกรัก ดูการ์ดเหล่านี้สิคะ ใบไหนที่วาดเป็นรูปเหมือนกันนะ? ลองใช้นิ้วชี้ทีละคู่ซิ!"`;
+            } else {
+                document.getElementById('btnG3Open').className = "px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-slate-200 text-slate-600";
+                document.getElementById('btnG3Memory').className = "px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-md";
+                document.getElementById('realtimeGuide').innerHTML = `<strong>ฝึกความจำ (Memory):</strong> "การ์ดจะถูกคว่ำตัวลงนะ ลองเปิดทีละคู่และจำสิว่าตัวเหมือนกันซ่อนอยู่ตรงไหน?"`;
+            }
+
+            setupG3Cards();
+        }
+
+        function setupG3Cards() {
+            const grid = document.getElementById('g3Grid');
+            grid.innerHTML = '';
+
+            // Pick 6 random emoji shapes and double them
+            const selectEmojis = [...g3EmojisList].sort(() => 0.5 - Math.random()).slice(0, g3TotalPairs);
+            let pairs = [...selectEmojis, ...selectEmojis];
+            
+            // Random Shuffle
+            pairs.sort(() => 0.5 - Math.random());
+
+            g3CardsState = pairs.map((emoji, index) => {
+                return {
+                    id: index,
+                    emoji: emoji,
+                    isMatched: false,
+                    isFlipped: g3GameMode === 'reveal' // Start revealed in open mode
+                };
+            });
+
+            g3CardsState.forEach((card) => {
+                const cardEl = document.createElement('div');
+                cardEl.id = `g3-card-${card.id}`;
+                cardEl.className = "w-16 h-16 bg-white border-2 border-amber-300 rounded-2xl flex items-center justify-center text-3xl font-bold cursor-pointer transition-all duration-300 select-none shadow active:scale-90";
+
+                // Set initial visual status
+                if (card.isFlipped) {
+                    cardEl.innerHTML = card.emoji;
+                    cardEl.classList.add('bg-white', 'rotate-0');
+                } else {
+                    cardEl.innerHTML = '❓';
+                    cardEl.classList.add('bg-indigo-100', 'border-indigo-300');
+                }
+
+                // Interaction
+                cardEl.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    handleG3CardTap(card);
+                });
+                cardEl.addEventListener('mousedown', () => handleG3CardTap(card));
+
+                grid.appendChild(cardEl);
+            });
+        }
+
+        function handleG3CardTap(card) {
+            // Guard conditions
+            if (card.isMatched) return;
+            if (g3SelectedCards.length >= 2) return;
+            if (g3GameMode === 'memory' && card.isFlipped) return; // already flipped in memory game
+
+            playSynthSound('click');
+            const cardEl = document.getElementById(`g3-card-${card.id}`);
+
+            if (g3GameMode === 'reveal') {
+                // In Open-Reveal Mode, we treat taps as selects
+                if (g3SelectedCards.length === 0) {
+                    g3SelectedCards.push(card);
+                    cardEl.classList.add('border-indigo-600', 'bg-indigo-50', 'scale-110');
+                } else {
+                    const firstCard = g3SelectedCards[0];
+                    if (firstCard.id === card.id) {
+                        // Click same card again: cancel selection
+                        cardEl.classList.remove('border-indigo-600', 'bg-indigo-50', 'scale-110');
+                        g3SelectedCards = [];
+                        return;
+                    }
+
+                    if (firstCard.emoji === card.emoji) {
+                        // Match Found
+                        playSynthSound('match');
+                        const firstEl = document.getElementById(`g3-card-${firstCard.id}`);
+                        
+                        // Set matched style
+                        card.isMatched = true;
+                        firstCard.isMatched = true;
+
+                        [cardEl, firstEl].forEach(el => {
+                            el.className = "w-16 h-16 bg-emerald-100 border-2 border-emerald-500 rounded-2xl flex items-center justify-center text-3xl font-bold opacity-70 pointer-events-none";
+                        });
+
+                        g3MatchedCount++;
+                        updateScoreBadge(g3MatchedCount, g3TotalPairs);
+                        g3SelectedCards = [];
+
+                        if (g3MatchedCount === g3TotalPairs) {
+                            setTimeout(() => {
+                                showSuccessModal("เก่งเกินคาด! จับคู่ตัวที่หน้าตาเหมือนกันได้จนหมดสมบูรณ์แบบแล้วครับ!");
+                            }, 300);
+                        }
+                    } else {
+                        // Fail Match
+                        const firstEl = document.getElementById(`g3-card-${firstCard.id}`);
+                        cardEl.classList.add('border-rose-400', 'bg-rose-50');
+                        firstEl.classList.add('border-rose-400', 'bg-rose-50');
+
+                        document.getElementById('realtimeGuide').innerHTML = `<strong>คุณแม่ท้วงปนยิ้ม:</strong> "อุ๊ย! 2 ตัวนี้หน้าตายังไม่เหมือนกันทีเดียวน้า ลองเทียบรายละเอียดดีๆ ลูก"`;
+
+                        setTimeout(() => {
+                            cardEl.classList.remove('border-rose-400', 'bg-rose-50', 'border-indigo-600', 'scale-110');
+                            firstEl.classList.remove('border-rose-400', 'bg-rose-50', 'border-indigo-600', 'scale-110');
+                            g3SelectedCards = [];
+                        }, 800);
+                    }
+                }
+            } else {
+                // MEMORY MODE LOGIC (Flip over card)
+                card.isFlipped = true;
+                cardEl.innerHTML = card.emoji;
+                cardEl.className = "w-16 h-16 bg-white border-2 border-amber-300 rounded-2xl flex items-center justify-center text-3xl font-bold select-none shadow scale-105";
+
+                g3SelectedCards.push(card);
+
+                if (g3SelectedCards.length === 2) {
+                    const [card1, card2] = g3SelectedCards;
+                    
+                    if (card1.emoji === card2.emoji) {
+                        // Success Pair
+                        playSynthSound('match');
+                        card1.isMatched = true;
+                        card2.isMatched = true;
+
+                        setTimeout(() => {
+                            [document.getElementById(`g3-card-${card1.id}`), document.getElementById(`g3-card-${card2.id}`)].forEach(el => {
+                                el.className = "w-16 h-16 bg-emerald-100 border-2 border-emerald-500 rounded-2xl flex items-center justify-center text-3xl font-bold opacity-60 pointer-events-none";
+                            });
+                            g3MatchedCount++;
+                            updateScoreBadge(g3MatchedCount, g3TotalPairs);
+                            g3SelectedCards = [];
+
+                            if (g3MatchedCount === g3TotalPairs) {
+                                showSuccessModal("สุดยอดผู้พิชิต! สมองและความจำเยี่ยมน่าประทับใจมากครับน้องจับคู่ภาพจากการปิดตัวได้ครบทั้งหมด!");
+                            }
+                        }, 600);
+                    } else {
+                        // Flip Back
+                        setTimeout(() => {
+                            card1.isFlipped = false;
+                            card2.isFlipped = false;
+
+                            const el1 = document.getElementById(`g3-card-${card1.id}`);
+                            const el2 = document.getElementById(`g3-card-${card2.id}`);
+
+                            if (el1) {
+                                el1.innerHTML = '❓';
+                                el1.className = "w-16 h-16 bg-indigo-100 border-2 border-indigo-300 rounded-2xl flex items-center justify-center text-3xl font-bold cursor-pointer transition-all duration-300 select-none shadow";
+                            }
+                            if (el2) {
+                                el2.innerHTML = '❓';
+                                el2.className = "w-16 h-16 bg-indigo-100 border-2 border-indigo-300 rounded-2xl flex items-center justify-center text-3xl font-bold cursor-pointer transition-all duration-300 select-none shadow";
+                            }
+                            g3SelectedCards = [];
+                        }, 1200);
+                    }
+                }
+            }
+        }
+
+        /* Helpers */
+        function updateScoreBadge(current, total) {
+            score = current;
+            maxScore = total;
+            document.getElementById('scoreText').textContent = `${current}/${total}`;
+        }
+    </script>
+</body>
+</html>
